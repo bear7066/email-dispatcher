@@ -15,7 +15,7 @@ EMAIL_COLUMN = "email"
 ID_COLUMN = "id"
 ATTENDANCE_COLUMN = "attendence"
 
-SUBJECT = "「FUN經濟-智慧新體驗」 出缺席通知信"
+SUBJECT = "xxx 的出缺席通知信"
 
 
 def create_email_body(name, id, attendance):

@@ -1,55 +1,74 @@
-# 批次寄送信件
+# Batch Email Sender
 
-這個程式會從 `xxx.xlsx` 檔案中讀取學生資料（姓名、Email、學號、缺席次數），並透過 Gmail 帳號自動寄送個人化的出缺席通知信。
+Reads recipients from a CSV file and sends each of them a personalized email through Gmail.
 
-## 如何使用
+## Usage
 
-### 1. 安裝套件
+### 1. Install dependencies
 
 ```bash
 pip install pandas
 ```
 
-### 2. 設定 Gmail 帳號與密碼
+### 2. Configure your Gmail account
 
-帳密請放在 `.env`，**不要**寫在程式碼裡（`.env` 已被 `.gitignore` 排除）：
+Put your credentials in `.env` — **never** hardcode them in the source (`.env` is git-ignored):
 
 ```bash
 cp .env.example .env
 ```
 
-然後編輯 `.env`：
+Then edit `.env`:
 
 ```
 GMAIL_ADDRESS=xxx@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
 ```
 
-也可以改用環境變數，程式會優先讀環境變數：
+Environment variables work too, and take priority over `.env`:
 
 ```bash
 export GMAIL_ADDRESS="xxx@gmail.com"
 export GMAIL_APP_PASSWORD="xxxx xxxx xxxx xxxx"
 ```
 
-#### 如何產生應用程式密碼？
+#### How to generate an app password
 
-1.  點擊此連結 [link](https://myaccount.google.com/apppasswords)。
-2.  獲得 16 碼的 Gmail APP 密碼。
+1. Open [Google App Passwords](https://myaccount.google.com/apppasswords).
+2. Copy the 16-character password it gives you.
 
-### 3. 準備您的資料，目前僅供 ```.xlsx```
+### 3. Prepare your data (CSV)
 
-以下是範例：
+Point `DATA_FILE` in `send_emails.py` at your CSV. It needs these columns:
 
-- `name`: 學生姓名
-- `email`: 學生的電子郵件地址
-- `id`: 學生學號
-- `attendence`: 缺席次數
+| Column | Description |
+| --- | --- |
+| `name` | Recipient name |
+| `mail` | Recipient email address |
+| `id` | Student ID |
+| `attendance` | Number of absences |
 
-### 4. 執行
+Example:
+
+```csv
+name,id,mail,attendance
+Alice Chen,110703066,alice@example.com,0
+Bob Lin,110703067,bob@example.com,1
+```
+
+Optionally, create `professor.csv` with a `mail` column to Bcc a copy to instructors after the batch:
+
+```csv
+mail
+instructor@example.com
+```
+
+### 4. Run
 
 ```bash
 python send_emails.py
 ```
 
-### 5. 匯入您的 ```.xlsx``` 並客製化成您需要的信件，若需要服務請洽 kidflash7011@gmail.com
+### 5. Customize
+
+Edit `create_email_body()` and `SUBJECT` in `send_emails.py` to write your own email. For inquiries, contact kidflash7011@gmail.com.

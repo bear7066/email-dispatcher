@@ -12,9 +12,24 @@ pip install pandas
 
 ### 2. 設定 Gmail 帳號與密碼
 
-```python
-GMAIL_ADDRESS = "xxx@gmail.com"  # <-- 請替換成您的 GMAIL 地址
-GMAIL_APP_PASSWORD = "xxx"  # <-- 請替換成您的 GMAIL 應用程式密碼
+帳密請放在 `.env`，**不要**寫在程式碼裡（`.env` 已被 `.gitignore` 排除）：
+
+```bash
+cp .env.example .env
+```
+
+然後編輯 `.env`：
+
+```
+GMAIL_ADDRESS=xxx@gmail.com
+GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
+```
+
+也可以改用環境變數，程式會優先讀環境變數：
+
+```bash
+export GMAIL_ADDRESS="xxx@gmail.com"
+export GMAIL_APP_PASSWORD="xxxx xxxx xxxx xxxx"
 ```
 
 #### 如何產生應用程式密碼？

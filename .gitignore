@@ -1,0 +1,15 @@
+# Credentials — never commit
+.env
+rock.txt
+
+# Student rosters / PII
+*.csv
+*.xls
+*.xlsx
+
+# Attachments
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
